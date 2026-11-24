@@ -710,3 +710,8 @@ body.has-school-bar { padding-bottom: calc(76px + env(safe-area-inset-bottom)); 
 .route-btn:hover, .route-btn:focus-visible { background: #fff27a; }
 .route-btn:focus-visible { outline: 3px solid var(--main); }
 .route-btn .nb { display: inline-block; }
+/* 飛行機はGoogleフライトへ 2026-11-24 */
+.flight-note { display: block; margin: 10px 0 0; font-size: .85rem; line-height: 1.7; color: var(--ink-sub); }
+.flight-link { color: var(--main); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.school-note a, .detail-note a, .more-list a { color: var(--main); word-break: break-all; }
+.flight-note .nb { display: inline-block; }

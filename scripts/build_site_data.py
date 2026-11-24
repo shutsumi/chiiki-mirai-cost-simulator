@@ -10,6 +10,8 @@ schools = json.load(open(os.path.join(BASE, "data", "schools_cost_data.json"), e
 meals = json.load(open(os.path.join(BASE, "data", "meal_provision.json"), encoding="utf-8"))
 details = json.load(open(os.path.join(BASE, "data", "fee_details.json"), encoding="utf-8"))
 kana = json.load(open(os.path.join(BASE, "data", "school_kana.json"), encoding="utf-8"))  # scripts/school_kana.py で生成
+transport = json.load(open(os.path.join(BASE, "data", "school_transport.json"), encoding="utf-8"))  # 最寄り空港(scripts/build_transport_data.py)
+airport_names = {a["code"]: a["name"] for a in json.load(open(os.path.join(BASE, "data", "airports.json"), encoding="utf-8"))}
 
 def positive_or_none(v):
     return v if isinstance(v, int) and v > 0 else None
@@ -32,6 +34,8 @@ for s in schools:
         "living": details[s["id"]]["living"],             # 月々の生活費: サイトの明細をそのまま表示
         "housing": list(dict.fromkeys(v["housing_type"] for v in s["housing_variants"] if v["housing_type"] != "集団")),
         "meal": {"status": m["status"], "provided": m["provided_per_month"], "label": m["label"]},
+        # 最寄り空港: 結果画面の「Googleフライトで調べる」リンクに使う(2026-11-24〜)
+        "airport": {"code": transport[s["id"]]["airport"], "name": airport_names[transport[s["id"]]["airport"]]},
     })
 os.makedirs(os.path.join(BASE, "docs", "data"), exist_ok=True)
 json.dump(out, open(os.path.join(BASE, "docs", "data", "schools.json"), "w", encoding="utf-8"),

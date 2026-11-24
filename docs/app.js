@@ -74,8 +74,14 @@
   //   古いiPhoneのSafariは後読み (?<!) が使えずページ全体が動かなくなるため、前の1文字ごと拾って戻す
   const commify = (s) => String(s).split(/(0\d{1,4}-\d{1,4}-\d{3,4})/).map((part, i) => i % 2 ? part
     : part.replace(/(^|[^\dA-Za-z,.\/])(\d{4,})(?![\d,.A-Za-z]|年)/g, (m, pre, n) => pre + n.replace(/\B(?=(\d{3})+(?!\d))/g, ","))).join("");
-  const txt = (s) => commify(esc(s));
+  // 文章の中のURLはリンクにする(学校ページの補足に県教委のページなどが書かれていることがある 2026-11-24)
+  //   URLの部分は「,」を入れず、それ以外の部分だけ commify する
+  const txt = (s) => String(s).split(/(https?:\/\/[^\s<>"'＜＞（）()「」、。]+)/).map((part, i) => i % 2
+    ? `<a href="${esc(part)}" target="_blank" rel="noopener">${esc(part)}</a>`
+    : commify(esc(part))).join("");
   const schoolUrl = (id) => "https://c-mirai.jp/schools/" + encodeURIComponent(id);
+  // 飛行機はGoogleマップのルート検索に出ないため、Googleフライトで最寄り空港行きを開く(2026-11-24)
+  const flightUrl = (s) => "https://www.google.com/travel/flights?hl=ja&gl=JP&curr=JPY&q=" + encodeURIComponent("Flights to " + s.airport.code);
   const routeUrl = (s) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(s.name);
   const ASK = '<span class="ask"><span class="nb">学校に</span><span class="nb">お問い合わせください</span></span>';
 
@@ -213,7 +219,7 @@
         <section class="cost-section">
           <h4><span class="cost-tag is-sometimes">年に何回か</span>ときどきかかる費用</h4>
           <dl class="rows">
-            ${row("帰省の交通費", '<span class="ask">帰省1回ごと</span>', `GW・夏休み・冬休み・春休みなど、帰省する回数の分だけかかります<a class="route-btn" href="${routeUrl(s)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><span class="nb">自宅からの</span><span class="nb">行き方と運賃を調べる</span><small>Googleマップが開きます</small></span></a>`)}
+            ${row("帰省の交通費", '<span class="ask">帰省1回ごと</span>', `GW・夏休み・冬休み・春休みなど、帰省する回数の分だけかかります<a class="route-btn" href="${routeUrl(s)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><span class="nb">自宅からの</span><span class="nb">行き方と運賃を調べる</span><small>Googleマップが開きます</small></span></a>${s.airport ? `<span class="flight-note"><span class="nb">飛行機の便と運賃は、</span><span class="nb">Googleマップには出ません</span><br><a class="flight-link" href="${flightUrl(s)}" target="_blank" rel="noopener"><span class="nb">Googleフライトで</span><span class="nb">「${esc(s.airport.name)}」行きを調べる ↗</span></a></span>` : ""}`)}
             ${row("部活の遠征・行事", '<span class="ask">学校による</span>', "部活の遠征費や、修学旅行の積立以外の費用など")}
             ${row("冬の光熱費", '<span class="ask">地域による</span>', "寒い地域では、冬に暖房代が上がることがあります")}
           </dl>
