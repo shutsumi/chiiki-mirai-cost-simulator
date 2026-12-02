@@ -2,7 +2,9 @@
 
 地域みらい留学(https://c-mirai.jp/)の対象校について、志望校を選ぶと、入学後に「毎月かかる費用」「入学のときにかかる費用」「年に何回かかかる費用」の目安がわかる静的Webツールです。
 
-公開ページ: https://yuuunaaa00.github.io/chiiki-mirai-cost-simulator/ (`docs/` フォルダをGitHub Pagesで公開)
+公開ページ: https://shutsumi.github.io/chiiki-mirai-cost-simulator/ (`docs/` フォルダをGitHub Pagesで公開。2026-12 に地域みらい留学のGitHubへ移管予定、移管後はそちらのURLに書き換える)
+
+古志さんの元リポジトリ(https://yuuunaaa00.github.io/chiiki-mirai-cost-simulator/)は v1 のまま止まっている
 
 仕様書: Googleドキュメント「費用・出口施策」(2026年10月更新版)
 
